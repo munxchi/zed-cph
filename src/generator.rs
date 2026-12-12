@@ -72,6 +72,7 @@ def solve() -> None:
 
 
 if __name__ == "__main__":
+    t = 1
     t = int(input())
     for _ in range(t):
         solve()
@@ -154,7 +155,8 @@ fn main() {
 
     let mut iter = input.split_whitespace();
 
-    let t: usize = iter.next().unwrap().parse().unwrap();
+    let t: usize = 1;
+    t = iter.next().unwrap().parse().unwrap();
 
     for _ in 0..t {
         solve();
