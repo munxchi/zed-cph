@@ -175,6 +175,52 @@ Global configuration is stored in your OS config directory:
 
 You can customize `default_language`, `ports` (default `[27121]`), `compare_mode`, `editor_command`, per-language `toolchains` (`compile` and `run` commands with `{src}`, `{bin}`, `{dir}`, `{class}` placeholders), and custom starter `templates`.
 
+## Customizing Starter Templates
+
+You can change the default starter templates in two ways:
+
+#### Option 1: Edit `templates/` Before Building (When Cloning)
+1. Clone the repository and open the [`templates/`](templates/) folder:
+   - `templates/cpp.cpp`
+   - `templates/python.py`
+   - `templates/java.java`
+   - `templates/rust.rs`
+2. Replace the contents of any language file with your own template.
+3. Build and install from your local clone:
+   ```bash
+   cargo install --path . --locked --force
+   ```
+
+#### Option 2: Override via `config.toml` (No Rebuild Needed)
+Add a `[templates]` section to your global `config.toml` with keys `cpp`, `python`, `java`, or `rust`:
+
+```toml
+[templates]
+cpp = """
+#include <bits/stdc++.h>
+using namespace std;
+
+// {{PROBLEM_NAME}} ({{PLATFORM}}) - {{URL}}
+// Time Limit: {{TIME_LIMIT}} ms | Memory Limit: {{MEMORY_LIMIT}} MB
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    return 0;
+}
+"""
+```
+
+#### Supported Placeholders
+| Placeholder | Description |
+| :--- | :--- |
+| `{{PROBLEM_NAME}}` | Problem title |
+| `{{PLATFORM}}` | Judge / platform name |
+| `{{URL}}` | Problem URL |
+| `{{TIME_LIMIT}}` | Time limit in ms |
+| `{{MEMORY_LIMIT}}` | Memory limit in MB |
+| `{{CLASS_NAME}}` | PascalCase Java class name matching `<ClassName>.java` |
+
 ---
 
 ## CLI Reference
