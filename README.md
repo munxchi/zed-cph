@@ -12,10 +12,10 @@ Works cross-platform on **Windows**, **Linux**, and **macOS** with zero runtime 
 ![Zed CPH Workspace](docs\screenshots\zed-cph-workspace.png)
 
 ### Test Execution & Side-by-Side Output Comparison
-![Zed CPH Test Results](docs\screenshots\zed-cph-results.png)
+![Zed CPH Test Results](docs\screenshots\zed-cph-results2.png)
 
 ### Adding & Editing Custom Test Cases
-![Zed CPH Custom Test Editor](docs\screenshots\zed-cph-custom-test.png)
+![Zed CPH Custom Test Editor](docs\screenshots\zed-cph-custom-test2.png)
 
 ---
 
