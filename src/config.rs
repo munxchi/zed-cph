@@ -57,7 +57,7 @@ impl Default for Config {
         toolchains.insert(
             Language::Rust,
             LanguageToolchain {
-                compile: Some("rustc -O {src} -o {bin}".to_string()),
+                compile: Some("rustc --edition 2021 -O {src} -o {bin}".to_string()),
                 run: "{bin}".to_string(),
             },
         );
@@ -118,5 +118,20 @@ mod tests {
         let loaded = Config::load_or_default(&path).unwrap();
         assert_eq!(loaded.default_language, Some(Language::Rust));
         assert_eq!(loaded.ports, vec![27121, 10043]);
+    }
+
+    #[test]
+    fn default_rust_toolchain_sets_edition_2021() {
+        let cfg = Config::default();
+        let rust = cfg
+            .toolchains
+            .get(&Language::Rust)
+            .expect("default config must have a Rust toolchain");
+
+        assert!(rust
+            .compile
+            .as_deref()
+            .expect("default Rust toolchain must have a compile command")
+            .contains("--edition 2021"));
     }
 }
